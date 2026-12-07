@@ -11,6 +11,11 @@ product=$1
 platforms=$2
 input_archs=$3
 lsapiver="8.6"
+main_lsapi_version=$(curl -fsSL --connect-timeout 5 --max-time 10 \
+    https://raw.githubusercontent.com/litespeedrepo/rpm-lsphp/refs/heads/main/lsapi_version 2>/dev/null | tr -d '[:space:]')
+if [[ "$main_lsapi_version" =~ ^[0-9]+(\.[0-9]+)*$ ]]; then
+    lsapiver=$main_lsapi_version
+fi
 PUSH_FLAG='OFF'
 version=
 revision=
