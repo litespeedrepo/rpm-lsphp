@@ -1,7 +1,6 @@
 #!/bin/bash
 #set -x
 cur_path=$(pwd)
-DIST_TAG=".el$(echo "$platforms" | grep -oP '\d+' | head -n1)"
 
 echow()
 {
@@ -87,6 +86,7 @@ set_paras()
             exit 1 
             ;;
     esac
+    DIST_TAG=".el$(echo "$platforms" | grep -oP '\d+' | head -n1)"
     echo "The following platforms are specified: ${platforms}"
 
     if [ -z "${revision}" ]; then
@@ -134,9 +134,9 @@ set_paras()
     elif [[ "${PHP_VERSION_NUMBER}" == '84' ]]; then
         PHP_VERSION_DATE='20240924'
     elif [[ "${PHP_VERSION_NUMBER}" == '85' ]]; then
-        PHP_VERSION_DATE='20250925'  
+        PHP_VERSION_DATE='20250925'     
     elif [[ "${PHP_VERSION_NUMBER}" == '86' ]]; then
-        PHP_VERSION_DATE='20261112'               
+        PHP_VERSION_DATE='20261112'
     fi
     PHP_EXTENSION=$(echo "${product}" | sed 's/pecl-//g' | sed 's/^[^-]*-//g')
     if [[ "${PHP_EXTENSION}" =~ 'lsphp' ]]; then
@@ -276,6 +276,7 @@ build_rpms()
         build_dist="${DIST_TAG}.${php_release}"
         rpm_macro_args+=(--define "nophptag 1")
     fi
+    rpm_macro_args+=(--define "dist ${build_dist}")
 
     if [ -f "${BUILD_SRPMS}/${PRODUCT_WITH_VER}${build_dist}.src.rpm" ]; then
         echoY 'Found existing source rpm, delete it and create new one.'
@@ -286,7 +287,6 @@ build_rpms()
     echoG "${EPACE}SPEC Location: ${BUILD_SPECS}/${PRODUCT_WITH_VER}.spec"
     rpmbuild --nodeps -bs "${spec_file}" \
       --define "_topdir ${BUILD_DIR}" \
-      --define "dist ${build_dist}" \
       "${rpm_macro_args[@]}"
     if [ $? != 0 ]; then
         echoR 'rpm source package has issue; exit!'; exit 1
