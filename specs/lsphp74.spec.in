@@ -456,7 +456,7 @@ Provides: lsphp74_database
 Provides: lsphp74-mysqli = %{version}-%{release}
 Provides: lsphp74-mysqli%{?_isa} = %{version}-%{release}
 Provides: lsphp74-pdo_mysql, lsphp74-pdo_mysql%{?_isa}
-Obsoletes: lsphp74-mysqlnd
+#Obsoletes: lsphp74-mysqlnd
 
 %description mysqlnd
 The lsphp74-mysqlnd package contains a dynamic shared object that will add

@@ -71,7 +71,7 @@ Provides:      %{php_prefix}-apcu = %{apcuver}
 Provides:      %{php_prefix}-apcu%{?_isa} = %{apcuver}
 Provides:      %{php_prefix}-pecl(apcu) = %{apcuver}
 Provides:      %{php_prefix}-pecl(apcu)%{?_isa} = %{apcuver}
-Obsoletes:     %{php_prefix}-pecl-apcu
+#Obsoletes:     %{php_prefix}-pecl-apcu
 
 %if 0%{?fedora} < 20 && 0%{?rhel} < 7
 # Filter shared private
@@ -90,7 +90,7 @@ Summary:       APCu developer files (header)
 Group:         Development/Libraries
 Requires:      %{php_prefix}-pecl-apcu
 Requires:      %{php_prefix}-devel%{?_isa}
-Obsoletes:     %{php_prefix}-pecl-apcu-devel
+#Obsoletes:     %{php_prefix}-pecl-apcu-devel
 Provides:      %{php_prefix}-pecl-apcu-devel = %{apcuver}
 Provides:      %{php_prefix}-pecl-apcu-devel%{?_isa} = %{apcuver}
 
@@ -104,7 +104,7 @@ Summary:       APCu control panel
 Group:         Applications/Internet
 Requires:      %{php_prefix}-pecl-apcu
 Requires:      %{php_prefix}-gd
-Obsoletes:     %{php_prefix}-pecl-apcu-panel
+#Obsoletes:     %{php_prefix}-pecl-apcu-panel
 Provides:      %{php_prefix}-pecl-apcu-panel = %{apcuver}
 
 %description  -n %{php_prefix}-pecl-apcu-panel
