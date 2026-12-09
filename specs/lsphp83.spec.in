@@ -415,7 +415,7 @@ Provides: lsphp83_database
 Provides: lsphp83-mysqli = %{version}-%{release}
 Provides: lsphp83-mysqli%{?_isa} = %{version}-%{release}
 Provides: lsphp83-pdo_mysql, lsphp83-pdo_mysql%{?_isa}
-Obsoletes: lsphp83-mysqlnd
+#Obsoletes: lsphp83-mysqlnd
 
 %description mysqlnd
 The lsphp83-mysqlnd package contains a dynamic shared object that will add
