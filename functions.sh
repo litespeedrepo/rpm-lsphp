@@ -265,29 +265,41 @@ prepare_source()
 build_rpms()
 {
     echoB "${FPACE} - Build rpms"
-    if [ -f ${BUILD_SRPMS}/${PRODUCT_WITH_VER}.${DIST_TAG}.src.rpm ]; then
+    local build_dist=${DIST_TAG}
+    local -a rpm_macro_args=()
+    local spec_file=${BUILD_SPECS}/${PRODUCT_WITH_VER}.spec
+
+    if grep -q '!?nophptag:' "${spec_file}"; then
+        local php_release=${php_ver:0:1}.${php_ver:1}
+        build_dist="${DIST_TAG}.${php_release}"
+        rpm_macro_args+=(--define "nophptag 1")
+    fi
+
+    if [ -f "${BUILD_SRPMS}/${PRODUCT_WITH_VER}${build_dist}.src.rpm" ]; then
         echoY 'Found existing source rpm, delete it and create new one.'
-        rm -f ${BUILD_SRPMS}/${PRODUCT_WITH_VER}.${DIST_TAG}.src.rpm
+        rm -f "${BUILD_SRPMS}/${PRODUCT_WITH_VER}${build_dist}.src.rpm"
     fi
 
     echoB "${FPACE} - Build rpm source package"
     echoG "${EPACE}SPEC Location: ${BUILD_SPECS}/${PRODUCT_WITH_VER}.spec"
-    rpmbuild --nodeps -bs ${BUILD_SPECS}/${PRODUCT_WITH_VER}.spec  \
+    rpmbuild --nodeps -bs "${spec_file}" \
       --define "_topdir ${BUILD_DIR}" \
-      --define "dist ${DIST_TAG}"
+      --define "dist ${build_dist}" \
+      "${rpm_macro_args[@]}"
     if [ $? != 0 ]; then
         echoR 'rpm source package has issue; exit!'; exit 1
     fi
 
     echoB "${FPACE} - Build rpm package with mock"
-    SRPM=${BUILD_SRPMS}/${PRODUCT_WITH_VER}${DIST_TAG}.src.rpm
+    SRPM=${BUILD_SRPMS}/${PRODUCT_WITH_VER}${build_dist}.src.rpm
     for platform in ${platforms};
     do
         if [ "${EPEL_TAG}" = '10' ]; then
             mock -r ${platform} --copyin compiled/10/ccache /usr/bin/ccache
         fi
         # Use mock -v to enable debug or mock --quiet to silence 
-        mock --resultdir=${RESULT_DIR}/${platform} --disable-plugin=selinux -r ${platform} "${SRPM}"
+        mock --resultdir=${RESULT_DIR}/${platform} --disable-plugin=selinux -r ${platform} \
+          "${rpm_macro_args[@]}" "${SRPM}"
         if [ ${?} != 0 ]; then
             echo 'rpm build package has issue; exit!'; exit 1
         fi
