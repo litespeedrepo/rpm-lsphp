@@ -460,7 +460,7 @@ Provides: lsphp80_database
 Provides: lsphp80-mysqli = %{version}-%{release}
 Provides: lsphp80-mysqli%{?_isa} = %{version}-%{release}
 Provides: lsphp80-pdo_mysql, lsphp80-pdo_mysql%{?_isa}
-Obsoletes: lsphp80-mysqlnd
+#Obsoletes: lsphp80-mysqlnd
 
 %description mysqlnd
 The lsphp80-mysqlnd package contains a dynamic shared object that will add
