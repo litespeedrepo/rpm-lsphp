@@ -362,7 +362,7 @@ Provides: lsphp86_database
 Provides: lsphp86-mysqli = %{version}-%{release}
 Provides: lsphp86-mysqli%{?_isa} = %{version}-%{release}
 Provides: lsphp86-pdo_mysql, lsphp86-pdo_mysql%{?_isa}
-Obsoletes: lsphp86-mysqlnd
+#Obsoletes: lsphp86-mysqlnd
 
 %description mysqlnd
 The lsphp86-mysqlnd package contains a dynamic shared object that will add

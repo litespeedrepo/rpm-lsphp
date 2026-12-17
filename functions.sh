@@ -231,7 +231,8 @@ prepare_source()
         ;;  
         *-pear|pear)
             echoG "${EPACE}- Match pear"
-            source_url="http://download.pear.php.net/package/PEAR-${version}.tgz"
+            source_url="https://pear.php.net/get/PEAR-${version}.tgz"
+            #source_url="http://download.pear.php.net/package/PEAR-${version}.tgz"
             source="PEAR-${version}.tgz"
         ;;
         *-ioncube|ioncube)
@@ -270,6 +271,16 @@ build_rpms()
     local build_dist=${DIST_TAG}
     local -a rpm_macro_args=()
     local spec_file=${BUILD_SPECS}/${PRODUCT_WITH_VER}.spec
+
+    # RPM resolves Source/Patch entries from _sourcedir using only the
+    # filename, even when the spec entry includes a subdirectory. Flatten
+    # nested patch files into SOURCES so rpmbuild can find them when creating
+    # the source RPM.
+    while IFS= read -r patch_source; do
+        [[ "${patch_source}" == */* ]] || continue
+        [[ -f "${BUILD_SOURCES}/${patch_source}" ]] || continue
+        cp -f "${BUILD_SOURCES}/${patch_source}" "${BUILD_SOURCES}/${patch_source##*/}"
+    done < <(awk '/^[[:space:]]*Patch[0-9]*[[:space:]]*:/ {print $2}' "${spec_file}")
 
     if grep -q '!?nophptag:' "${spec_file}"; then
         local php_release=${php_ver:0:1}.${php_ver:1}
