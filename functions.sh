@@ -229,7 +229,8 @@ prepare_source()
         ;;  
         *-pear|pear)
             echoG "${EPACE}- Match pear"
-            source_url="http://download.pear.php.net/package/PEAR-${version}.tgz"
+            source_url="https://pear.php.net/get/PEAR-${version}.tgz"
+            #source_url="http://download.pear.php.net/package/PEAR-${version}.tgz"
             source="PEAR-${version}.tgz"
         ;;
         *-ioncube|ioncube)
