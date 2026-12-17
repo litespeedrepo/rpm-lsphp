@@ -9,4 +9,3 @@ msgpack=3.0.0
 pear=1.10.18
 redis=6.3.0
 pspell=1.0.1
-mailparse=3.2.2
