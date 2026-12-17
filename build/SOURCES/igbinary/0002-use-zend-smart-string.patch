@@ -1,0 +1,10 @@
+--- a/src/php7/php_igbinary.h
++++ b/src/php7/php_igbinary.h
+@@ -34,7 +34,7 @@
+ #endif
+
+-#include "ext/standard/php_smart_string.h"
++#include "Zend/zend_smart_string.h"
+
+ /** Module init function. */
+ PHP_MINIT_FUNCTION(igbinary);

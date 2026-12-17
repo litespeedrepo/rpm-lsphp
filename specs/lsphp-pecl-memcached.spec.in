@@ -58,6 +58,7 @@ Group:        Development/Languages
 URL:          http://pecl.php.net/package/%{pecl_name}
 
 Source0:      http://pecl.php.net/get/%{pecl_name}-%{version}.tgz
+Patch1:       memcached/0001-fix-build-on-PHP-8.6-580.patch
 
 BuildRequires: %{?php_prefix}-devel
 BuildRequires: %{?php_prefix}-pear
@@ -197,6 +198,8 @@ sed -e 's/role="test"/role="src"/' \
     -i package.xml
 
 cd NTS
+
+%patch -P1 -p1
 
 %if %{with_fastlz}
 rm -r fastlz

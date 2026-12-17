@@ -59,6 +59,17 @@ Name:          %{?php_prefix}-pecl-redis
 Version:       %{redis_version}
 Release:       %%BUILD%%%{?dist}%{!?scl:%{!?nophptag:%(%{__php} -r 'echo ".".PHP_MAJOR_VERSION.".".PHP_MINOR_VERSION;' 2>/dev/null)}}
 Source0:       http://pecl.php.net/get/%{pecl_name}-%{version}%{?prever}.tgz
+Patch2:        redis/0002-Replace-legacy-zval_is_true-alias-with-zend_is_true.patch
+Patch3:        redis/0003-Replace-legacy-zval_dtor-alias-with-zval_ptr_dtor_no.patch
+Patch4:        redis/0004-Replace-legacy-ZEND_WRONG_PARAM_COUNT-alias-with-zen.patch
+Patch5:        redis/0005-Replace-lagcy-WRONG_PARAM_COUNT-macro-with-its-defin.patch
+Patch6:        redis/0006-Fix-compilation-against-PHP-8.6-session-save_path-is.patch
+Patch7:        redis/0007-Tiny-refactor-of-8.6-save-path-compatibility.patch
+Patch8:        redis/0008-Fix-PHP-8.6-builds.patch
+Patch9:        redis/0009-Use-zend_bin2hex.patch
+Patch10:       redis/0010-Fix-session-handlers-for-php-8.6.0.patch
+Patch11:       redis/0011-missing-compat-macro.patch
+Patch12:       redis/0012-Define-ZEND_UNREACHABLE-for-PHP-7.4.patch
 License:       PHP
 Group:         Development/Languages
 URL:           http://pecl.php.net/package/redis
@@ -152,6 +163,18 @@ sed -e 's/role="test"/role="src"/' \
     -i package.xml
 
 cd NTS
+
+%patch -P2 -p1
+%patch -P3 -p1
+%patch -P4 -p1
+%patch -P5 -p1
+%patch -P6 -p1
+%patch -P7 -p1
+%patch -P8 -p1
+%patch -P9 -p1
+%patch -P10 -p1
+%patch -P11 -p1
+%patch -P12 -p1
 
 # Sanity check, really often broken
 extver=$(sed -n '/#define PHP_REDIS_VERSION/{s/.* "//;s/".*$//;p}' php_redis.h)

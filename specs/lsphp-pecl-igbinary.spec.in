@@ -49,6 +49,10 @@ Name:           %{php_prefix}-pecl-igbinary
 Version:        %%VERSION%%
 Release:        %%BUILD%%%{?dist}%{!?nophptag:%(%{__php} -r 'echo ".".PHP_MAJOR_VERSION.".".PHP_MINOR_VERSION;' 2>/dev/null)}
 Source0:        http://pecl.php.net/get/%{extname}-%{version}.tgz
+Patch2:         igbinary/0002-use-zend-smart-string.patch
+Patch4:         igbinary/0004-The-zval_dtor-alias-of-zval_ptr_dtor_nogc-has-been-r.patch
+Patch5:         igbinary/0005-Fix-build-with-PHP-8.6-unserialize_callback_func-is-.patch
+Patch6:         igbinary/0006-Add-test-for-unserialize_callback_func-on-PHP-8.6.patch
 License:        BSD
 Group:          System Environment/Libraries
 
@@ -146,6 +150,11 @@ cp NTS/package.xml .
 %{?_licensedir:sed -e '/COPYING/s/role="doc"/role="src"/' -i package.xml}
 
 cd NTS
+
+%patch -P2 -p1
+%patch -P4 -p1
+%patch -P5 -p1
+%patch -P6 -p1
 
 # Check version
 #subdir="php$(%{__php} -r 'echo PHP_MAJOR_VERSION;')"

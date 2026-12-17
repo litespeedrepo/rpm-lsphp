@@ -55,6 +55,10 @@ Source0:        http://pecl.php.net/get/apcu-%{version}.tgz
 Source1:        apcu-5.1.19.ini
 Source2:        apcu-panel.conf
 Source3:        apcu.conf.php
+Patch2:         apcu/0002-Replace-XtOffsetOf-with-offsetof-for-PHP-8.6.patch
+Patch3:         apcu/0003-Fix-build-against-PHP-8.6-EMPTY_SWITCH_DEFAULT_CASE-.patch
+Patch4:         apcu/0004-Simplify-console-output-helpers-to-macros-over-php_e.patch
+Patch5:         apcu/0005-Remove-the-hugepage-test-that-cannot-be-skipped-with.patch
 
 License:        PHP
 Group:          Development/Languages
@@ -124,6 +128,11 @@ mv %{pecl_name}-%{apcuver} NTS
 %{?_licensedir:sed -e '/LICENSE/s/role="doc"/role="src"/' -i package.xml}
 
 cd NTS
+
+%patch -P2 -p1
+%patch -P3 -p1
+%patch -P4 -p1
+%patch -P5 -p1
 
 # Sanity check, really often broken
 extver=$(sed -n '/#define PHP_APCU_VERSION/{s/.* "//;s/".*$//;p}' php_apc.h)
