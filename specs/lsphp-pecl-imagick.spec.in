@@ -58,6 +58,7 @@ Name:          %{?php_prefix}-pecl-imagick
 Version:       %{upstream_version}%{?upstream_prever:~%{upstream_prever}}
 Release:       %%BUILD%%%{?dist}%{!?nophptag:%(%{__php} -r 'echo ".".PHP_MAJOR_VERSION.".".PHP_MINOR_VERSION;' 2>/dev/null)}
 Source0:       http://pecl.php.net/get/%{pecl_name}-%{version}.tgz
+Patch10:        imagick/0010-XtOffsetOf-is-removed-in-8.6-use-standard-Coffsetof.patch
 License:       PHP-3.01
 URL:           https://pecl.php.net/package/imagick
 
@@ -108,6 +109,8 @@ These are the files needed to compile programs using %{pecl_name} extension.
 %setup -q -c
 mv %{pecl_name}-%{upstream_version}%{?upstream_prever} NTS
 cd NTS
+
+%patch -P10 -p1
 
 : Avoid arginfo to be regenerated
 rm *.stub.php
