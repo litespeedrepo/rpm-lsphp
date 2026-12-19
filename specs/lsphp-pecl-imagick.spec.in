@@ -58,7 +58,7 @@ Name:          %{?php_prefix}-pecl-imagick
 Version:       %{upstream_version}%{?upstream_prever:~%{upstream_prever}}
 Release:       %%BUILD%%%{?dist}%{!?nophptag:%(%{__php} -r 'echo ".".PHP_MAJOR_VERSION.".".PHP_MINOR_VERSION;' 2>/dev/null)}
 Source0:       http://pecl.php.net/get/%{pecl_name}-%{version}.tgz
-Patch10:        imagick/0010-XtOffsetOf-is-removed-in-8.6-use-standard-Coffsetof.patch
+Patch10:        imagick/0010-XtOffsetOf-is-removed-in-8.6-use-standard-C-offsetof.patch
 License:       PHP-3.01
 URL:           https://pecl.php.net/package/imagick
 
