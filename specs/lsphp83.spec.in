@@ -154,6 +154,8 @@ Source50: 10-opcache.ini
 Source51: opcache-default.blacklist
 Source52: 20-oci8.ini
 Source53: 20-ffi.ini
+Source60: lsphp83-sessionclean
+Source61: lsphp83-common.cron
 
 # Build fixes
 
@@ -275,6 +277,7 @@ The lsphp83-dbg package contains the interactive PHP debugger.
 %package common
 Group: Development/Languages
 Summary: Common files for PHP
+Requires: cronie
 # All files licensed under PHP version 3.01, except
 # fileinfo is licensed under PHP version 3.0
 # regex, libmagic are licensed under BSD
@@ -902,6 +905,10 @@ if test "$ver" != "%{zipver}"; then
 fi
 %endif
 
+# Default session directory; expired sessions are deleted by sessionclean (cron)
+sed -E -i 's|("session\.save_path",[[:space:]]*)""|\1"%{_localstatedir}/lib/lsphp83/sessions"|' ext/session/session.c
+grep -q '"session.save_path", *"%{_localstatedir}/lib/lsphp83/sessions"' ext/session/session.c || exit 1
+
 # https://bugs.php.net/63362 - Not needed but installed headers.
 # Drop some Windows specific headers to avoid installation,
 # before build to ensure they are really not needed.
@@ -1203,6 +1210,11 @@ install -m 755 -d $RPM_BUILD_ROOT%{_sysconfdir}/php.d
 install -m 755 -d $RPM_BUILD_ROOT%{_localstatedir}/lib/lsphp
 install -m 700 -d $RPM_BUILD_ROOT%{_localstatedir}/lib/lsphp/session
 install -m 700 -d $RPM_BUILD_ROOT%{_localstatedir}/lib/lsphp/wsdlcache
+install -m 755 -d $RPM_BUILD_ROOT%{_localstatedir}/lib/lsphp83
+install -m 700 -d $RPM_BUILD_ROOT%{_localstatedir}/lib/lsphp83/sessions
+install -m 755 %{SOURCE60} $RPM_BUILD_ROOT%{_bindir}/sessionclean
+install -m 755 -d $RPM_BUILD_ROOT/etc/cron.d
+install -m 644 %{SOURCE61} $RPM_BUILD_ROOT/etc/cron.d/lsphp83-common
 
 
 #install -m 755 build-apache/sapi/litespeed/php $RPM_BUILD_ROOT%{_bindir}/lsphp
@@ -1377,6 +1389,10 @@ rm files.*
 %dir %{_localstatedir}/lib/lsphp
 %attr(1733,root,root) %dir %{_localstatedir}/lib/lsphp/session
 %attr(0770,root,root) %dir %{_localstatedir}/lib/lsphp/wsdlcache
+%dir %{_localstatedir}/lib/lsphp83
+%attr(1733,root,root) %dir %{_localstatedir}/lib/lsphp83/sessions
+%attr(755,root,root) %{_bindir}/sessionclean
+%config(noreplace) %attr(644,root,root) /etc/cron.d/lsphp83-common
 %dir %{_datadir}/php
 
 %files dbg
