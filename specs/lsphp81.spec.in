@@ -192,6 +192,7 @@ Patch212: php-gh22643.patch
 Patch213: php-from-8.2.34-to-8.1.patch
 Patch214: php-from-8.2.35-to-8.1.patch
 Patch215: php-from-8.2.36-to-8.1.patch
+Patch216: php-from-8.2.37-to-8.1.patch
 
 # RC Patch
 Patch91: php-7.2.0-oci8conf.patch
@@ -838,6 +839,7 @@ cp -f litespeed-%{lsapiver}/*.c litespeed-%{lsapiver}/*.h sapi/litespeed
 %patch -P213 -p1 -b .8234
 %patch -P214 -p1 -b .8235
 %patch -P215 -p1 -b .8236
+%patch -P216 -p1 -b .8237
 
 # Fixes for tests related to tzdata
 %if %{with tzdata}

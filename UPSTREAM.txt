@@ -1,0 +1,2 @@
+remi_repo=https://git.remirepo.net/rpms/scl-php81/php.git
+remi_commit=4f5e44b661b468625117e0d8dc9465025a98aed6
