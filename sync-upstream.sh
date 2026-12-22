@@ -346,7 +346,7 @@ sync_branch() {
     upver=$(sed -nE 's/^%global[[:space:]]+upver[[:space:]]+([^[:space:]]+).*/\1/p' "$RUN/H.spec")
     rc=$(sed -nE 's/^%global[[:space:]]+rcver[[:space:]]+([^[:space:]]+).*/\1/p' "$RUN/H.spec")
     if [ "$upver$rc" != "$VER" ]; then
-        finish SKIPPED "upstream is $upver$rc, VERSION.txt is $VER"
+        finish SKIPPED "upstream is $upver$rc, lsphp_versions is $VER"
         return 1
     fi
     rel=$(sed -nE 's/^Release:[[:space:]]*([^%[:space:]]+).*/\1/p' "$RUN/H.spec")
@@ -664,14 +664,14 @@ run_branch() {
         elif [ ! -f "$RUN/msg" ]; then
             set_status FAILED "$RUN/msg is missing; run --abort $B and sync again"
         else
-            VER=$(sed -n 's/^lsphp=//p' "$WT/VERSION.txt" | tr -d '[:space:]')
+            VER=$(git -C "$REPO" show origin/main:lsphp_versions | sed -n "s/^$B=//p" | tr -d '[:space:]')
             verify_and_commit
         fi
         return
     fi
 
     open_worktree || return
-    VER=$(sed -n 's/^lsphp=//p' "$WT/VERSION.txt" | tr -d '[:space:]')
+    VER=$(git -C "$REPO" show origin/main:lsphp_versions | sed -n "s/^$B=//p" | tr -d '[:space:]')
     : > "$RUN/items"
     : > "$RUN/manual"
     sync_branch || return
