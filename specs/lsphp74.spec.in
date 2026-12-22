@@ -1068,6 +1068,10 @@ touch configure.ac
 ./buildconf --force
 
 CFLAGS=$(echo $RPM_OPT_FLAGS -fno-strict-aliasing -Wno-pointer-sign | sed 's/-mstackrealign//')
+%if 0%{?rhel} == 7
+# gcc 4.8 defaults to gnu90, but the fixes backported from PHP 8.2 need C99
+CFLAGS="$CFLAGS -std=gnu99"
+%endif
 export CFLAGS
 
 # Install extension modules in %{_libdir}/php/modules.
