@@ -1,0 +1,19 @@
+#!/bin/sh -e
+# Delete expired lsphp86 sessions: default directory, plus the save_path configured in php.ini.
+# PHP cannot do it itself: the default directory is not listable (1733).
+php=/usr/local/lsws/lsphp86/bin/php
+ini=/usr/local/lsws/lsphp86/etc/php.ini
+default=/var/lib/lsphp86/sessions
+[ -x "$php" ] || exit 0
+conf=$("$php" -c "$ini" -d display_errors=0 -d display_startup_errors=0 -r '
+    $p = explode(";", ini_get("session.save_path"));
+    echo "\n", (int) ceil(ini_get("session.gc_maxlifetime") / 60), " ", count($p) > 1 ? $p[0] + 1 : 1, " ",
+        ini_get("session.save_handler") === "files" ? (end($p) ?: sys_get_temp_dir()) : "";' | tail -n 1)
+read -r min depth dir <<E
+$conf
+E
+clean() {
+    [ ! -d "$1" ] || find -H "$1" -ignore_readdir_race -mindepth 1 -maxdepth "$2" -name 'sess_*' -type f -cmin "+$min" -delete
+}
+clean "$default" 1
+[ -z "$dir" ] || [ "$dir" = "$default" ] || clean "$dir" "$depth"
