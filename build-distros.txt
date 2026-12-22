@@ -1,0 +1,27 @@
+# What the build-all workflow builds. Edit this file to add or drop a distro.
+# A PHP version is uploaded only when everything listed for it here has built.
+
+# <branch> <arch> <EL versions>
+php74 x86_64  9 8 7
+php74 aarch64 9 8
+php80 x86_64  9 8 7
+php80 aarch64 9 8
+php81 x86_64  10 9 8 7
+php81 aarch64 10 9 8
+php82 x86_64  10 9 8 7
+php82 aarch64 10 9 8
+php83 x86_64  10 9 8 7
+php83 aarch64 10 9 8
+php84 x86_64  10 9 8
+php84 aarch64 10 9 8
+php85 x86_64  10 9 8
+php85 aarch64 10 9 8
+php86 x86_64  10 9 8
+php86 aarch64 10 9 8
+
+# Extensions that are not built everywhere: skip <extension> <branches> <EL versions>, * = all
+skip imap      php74,php80,php81,php82,php83 *
+skip pspell    php74,php80,php81,php82,php83 *
+skip mailparse php74,php80,php81 *
+skip mailparse * 7
+skip ioncube   php80,php86 *
