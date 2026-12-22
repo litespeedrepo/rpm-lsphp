@@ -232,6 +232,7 @@ Patch241: php-gh22643.patch
 Patch242: php-from-8.2.34-to-7.4.patch
 Patch243: php-from-8.2.35-to-7.4.patch
 Patch244: php-from-8.2.36-to-7.4.patch
+Patch245: php-from-8.2.37-to-7.4.patch
 
 # Fixes for tests (300+)
 # Factory is droped from system tzdata
@@ -934,6 +935,7 @@ rm ext/openssl/tests/p12_with_extra_certs.p12
 %patch242 -p1 -b .from8234
 %patch243 -p1 -b .from8235
 %patch244 -p1 -b .from8236
+%patch245 -p1 -b .from8237
 
 # Fixes for tests related to tzdata
 %patch300 -p1 -b .datetests
