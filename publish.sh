@@ -4,11 +4,12 @@
 #   publish.sh check     is the dev server ready? Runs before each build, so problems show up early
 #   publish.sh stage     copy the packages of one build to the temp folder
 #   publish.sh release   copy them from there into the repo and update the index;
-#                        build-branch.yml runs this only after every build of a PHP version passed
+#                        build-arch.yml runs this only after every build of a PHP version passed
+#                        on that architecture
 #
 # Environment:
 #   BUILD_KEY  SSH key for the dev server
-#   STAGE      temp folder name: <run id>-<branch>-<package>
+#   STAGE      temp folder name: <run id>-<branch>-<package>-<arch>
 #   VERSION    package version
 #   TARGETS    "<EL version>:<arch>:<build number> ..." (stage: only the one that was built)
 set -euo pipefail
@@ -19,7 +20,7 @@ ssh=(ssh -T -o StrictHostKeyChecking=no -o ConnectTimeout=30 "root@$server")
 
 die() { echo "ERROR: $*" >&2; exit 1; }
 
-[ "${1:-}" = check ] || [[ ${STAGE:-} =~ ^[0-9a-z]+(-[0-9a-z]+)+$ ]] || die "invalid STAGE '${STAGE:-}'"
+[ "${1:-}" = check ] || [[ ${STAGE:-} =~ ^[0-9a-z]+(-[0-9a-z_]+)+$ ]] || die "invalid STAGE '${STAGE:-}'"
 eval "$(ssh-agent -s)" >/dev/null
 trap 'ssh-agent -k >/dev/null' EXIT
 ssh-add -q - <<<"$BUILD_KEY"
