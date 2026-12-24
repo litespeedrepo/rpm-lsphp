@@ -1022,8 +1022,8 @@ fi
 %endif
 
 # Default session directory; expired sessions are deleted by sessionclean (cron)
-sed -E -i 's|("session\.save_path",[[:space:]]*)""|\1"%{_localstatedir}/lib/lsphp74/sessions"|' ext/session/session.c
-grep -q '"session.save_path", *"%{_localstatedir}/lib/lsphp74/sessions"' ext/session/session.c || exit 1
+sed -E -i 's|("session\.save_path",[[:space:]]*)""|\1"%{_localstatedir}/lib/php/sessions"|' ext/session/session.c
+grep -q '"session.save_path", *"%{_localstatedir}/lib/php/sessions"' ext/session/session.c || exit 1
 
 # https://bugs.php.net/63362 - Not needed but installed headers.
 # Drop some Windows specific headers to avoid installation,
@@ -1335,8 +1335,8 @@ install -m 755 -d $RPM_BUILD_ROOT%{_sysconfdir}/php.d
 install -m 755 -d $RPM_BUILD_ROOT%{_localstatedir}/lib/lsphp
 install -m 700 -d $RPM_BUILD_ROOT%{_localstatedir}/lib/lsphp/session
 install -m 700 -d $RPM_BUILD_ROOT%{_localstatedir}/lib/lsphp/wsdlcache
-install -m 755 -d $RPM_BUILD_ROOT%{_localstatedir}/lib/lsphp74
-install -m 700 -d $RPM_BUILD_ROOT%{_localstatedir}/lib/lsphp74/sessions
+install -m 755 -d $RPM_BUILD_ROOT%{_localstatedir}/lib/php
+install -m 700 -d $RPM_BUILD_ROOT%{_localstatedir}/lib/php/sessions
 install -m 755 %{SOURCE60} $RPM_BUILD_ROOT%{_bindir}/sessionclean
 install -m 755 -d $RPM_BUILD_ROOT/etc/cron.d
 install -m 644 %{SOURCE61} $RPM_BUILD_ROOT/etc/cron.d/lsphp74-common
@@ -1515,8 +1515,8 @@ rm files.*
 %dir %{_localstatedir}/lib/lsphp
 %attr(1733,root,root) %dir %{_localstatedir}/lib/lsphp/session
 %attr(0770,root,root) %dir %{_localstatedir}/lib/lsphp/wsdlcache
-%dir %{_localstatedir}/lib/lsphp74
-%attr(1733,root,root) %dir %{_localstatedir}/lib/lsphp74/sessions
+%dir %{_localstatedir}/lib/php
+%attr(1733,root,root) %dir %{_localstatedir}/lib/php/sessions
 %attr(755,root,root) %{_bindir}/sessionclean
 %config(noreplace) %attr(644,root,root) /etc/cron.d/lsphp74-common
 %dir %{_datadir}/php
