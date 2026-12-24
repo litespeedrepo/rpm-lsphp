@@ -433,7 +433,7 @@ $p/bin/lsphp -v
 cd /tmp/cal; $p/bin/phpize; ./configure --with-php-config=$p/bin/php-config; make
 # sessions: default path, writable by an unprivileged user, cleaned up by the real cron job
 cd /
-s=/var/lib/lsphp$NN/sessions
+s=/var/lib/php/sessions
 [ "$($p/bin/php -n -r 'echo ini_get("session.save_path");')" = $s ]
 [ "$($p/bin/php -r 'echo ini_get("session.gc_probability");')" = 0 ]
 [ "$(stat -c '%a %U:%G' $s)" = '1733 root:root' ]
@@ -441,7 +441,7 @@ runuser -u nobody -- $p/bin/php -n -r 'session_start(); $_SESSION["x"] = 1; sess
 ls $s/sess_*; $p/bin/sessionclean; ls $s/sess_*
 sed -i -E 's/^session\.gc_maxlifetime.*/session.gc_maxlifetime = 1/' $p/etc/php.ini
 mkdir -p /srv/alt; touch /srv/alt/sess_x; printf '\nsession.save_path = "/srv/alt"\n' >> $p/etc/php.ini
-sed -i 's/^09,39/*/' /etc/cron.d/lsphp$NN-common; crond
+sed -i 's/^[0-9,]*/*/' /etc/cron.d/lsphp$NN-common; crond
 sleep 200
 [ -z "$(ls $s/sess_* /srv/alt/sess_* 2>/dev/null)" ]
 echo "=== smoke test passed"
